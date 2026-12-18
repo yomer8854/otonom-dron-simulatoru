@@ -21,10 +21,14 @@ def main():
     print("--- Uçuş Sahası (.: Boş, #: Engel, H: Hedef) ---")
     haritayi_yazdir(harita)
 
-    # Güvenli bir rota: (0,0)'dan sağa ve aşağı doğru hedeflere gider
     guvenli_rota = [(0, 1), (0, 2), (0, 3), (0, 4), (1, 4), (2, 4), (3, 4), (4, 4)]
 
-    simulasyon_calistir(dron, harita, guvenli_rota)
+    ozet = simulasyon_calistir(dron, harita, guvenli_rota, adim_enerjisi=5)
+
+    print("\n--- Görev Özeti ---")
+    print("Durum            :", ozet["durum"])
+    print("Kalan Batarya    : %", ozet["kalan_batarya"], sep="")
+    print("Toplanan Hedefler:", ozet["toplanan_hedefler"])
 
     print("\n--- Uçuş Sonu Dron Durumu ---")
     dron_durumu_yazdir(dron)
